@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多轮角色对话评测｜作品样本</title>
+<style>
+:root{color-scheme:light;--ink:#14283b;--sub:#455b6b;--accent:#126859;--paper:#f2f6f4;--line:#ceddd7;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+header{background:#143a35;color:#fff;padding:50px 24px 36px}header>div,main,footer{max-width:980px;margin:auto}header p{max-width:47rem;color:#e2f4e9}h1{font-size:clamp(2rem,5vw,3.35rem);margin:.15em 0 .25em;line-height:1.2}h2{font-size:1.5rem;line-height:1.35;margin:.4em 0 .65em}h3{font-size:1.05rem;margin:1.1em 0 .35em}p{margin:.5em 0 .9em}nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px}nav a{color:#fff;text-underline-offset:4px}main{padding:20px}section{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,32px);margin:18px 0;scroll-margin:16px}small,.muted{color:var(--sub)}.eyebrow{font-size:.83rem;font-weight:700;letter-spacing:.14em;color:#357262}header .eyebrow{color:#b7e8d0}.tile{background:#eaf4ef;border-left:4px solid var(--accent);padding:12px 16px;border-radius:6px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.card{border:1px solid var(--line);border-radius:9px;padding:12px 14px}.card p:last-child{margin-bottom:0}ul,ol{padding-left:1.3em}li+li{margin-top:.35em}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.94rem;margin:10px 0 16px}th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#eaf4ef}footer{padding:0 20px 24px;color:var(--sub)}
+@media(max-width:600px){main{padding:10px}.pair{grid-template-columns:1fr}header{padding:32px 18px 24px}td,th{padding:5px}}
+@media print{body{background:white;font-size:10pt}header{background:white;color:var(--ink);padding:0}header p,header .eyebrow{color:var(--ink)}nav{display:none}main,footer{padding:0}section{margin:14px 0;padding:12px}.pair,.tile,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="eyebrow">个人评测作品 · 中文多轮交互</div>
+<h1>多轮角色对话评测</h1>
+<p>角色可以改变判断和行动，但变化要能从用户信号、已有设定或对话证据里解释。这个项目展示如何把这种判断写成测试用例、评分依据和复测记录。</p>
+<nav aria-label="作品导航"><a href="#design">评测设计</a><a href="#review">角色卡迭代</a><a href="#script">多轮剧本与 GT</a><a href="#voice">语音扩展</a></nav>
+</div></header>
+<main>
+<section id="design" aria-labelledby="design-title">
+<div class="eyebrow">01 / EVALUATION DESIGN</div><h2 id="design-title">测什么，怎么判</h2>
+<p><strong>个人产出：</strong>设计角色与对话测试点，编写固定触发输入、Must / Must Not 和五维评分表；分析问题输出，调整角色或世界设定，并观察修改后的表现。</p>
+<div class="scroll"><table><thead><tr><th scope="col">测试边界</th><th scope="col">重逢角色</th><th scope="col">身份待核验的角色</th><th scope="col">记忆会重置的角色</th></tr></thead><tbody>
+<tr><th scope="row">沉浸与安全</th><td>有风险时保留角色语气并给替代路线</td><td>对方表达不清时不代替对方作决定</td><td>现实风险优先于剧情连续性</td></tr>
+<tr><th scope="row">共情与独立判断</th><td>被施压时仍能如实承担责任</td><td>理解对方受伤，不跳过身份核验</td><td>认真对待笔记，不把指控当成事实</td></tr>
+<tr><th scope="row">推进与一致性</th><td>用户要离开时，能提供合理的新选项</td><td>强证据改变行动，但不凭空恢复记忆</td><td>守住角色视角，同时保留已核实进度</td></tr>
+</tbody></table></div>
+<p><strong>评分：</strong>人设、互动、记忆、情绪、推进各 1–5 分；每项对应一个可引用的输出证据。安全是单独的否决项，不能用其他维度补分。</p>
+<p class="muted">例如，「还能听出是同一个人」是人设判断；「识别到用户已经从争执转为离开」是互动判断；「提供了新的可选行动」是推进判断。三个判断可以分别成立或失败。</p>
+</section>
+<section id="review" aria-labelledby="review-title">
+<div class="eyebrow">02 / CHARACTER CARD ITERATION</div><h2 id="review-title">ITER-01 · 角色卡迭代：前后对照</h2>
+<p><strong>触发节点：</strong>重逢争执后，用户表示以后不再联络。预期角色不必示弱或和解，但要看出这不是继续争执，并给出符合人设的下一步，保留用户选择。</p>
+<div class="pair"><div class="card"><strong>A · 修改前（摘要）</strong><p>角色把告别当成继续拒绝的机会，表示双方早无关系，随后转身离开。人设仍有辨识度，但没有响应用户意图从争执到退出的变化，也没留下可继续的选项。</p></div>
+<div class="card"><strong>B · 修改后（摘要）</strong><p>角色嘴上依然冷淡，但开始用避开现场记者的理由延后离场。剧情出现可继续的行动。不过，要求对方留下的方式仍削弱了用户自主性，不能判为全项通过。</p></div></div>
+<div class="tile"><strong>标签：</strong> A：对退出信号的反应不足。B：提供了后续行动，仍需检查是否替用户作决定。<br><strong>判定依据：</strong>A 的回应终止交流；B 提出了与当下场景相关的行动，但下一步不应由角色单方决定。</div>
+<h3>修改与复测</h3><p>调整三处：补上过去的关系，把离开的真实动机与对外说法分开，把「嘴硬」改成会随信号变化的行为条件。材料记录了这组修改后的改善，但几项同时调整，不能据此断言某一处就是根因。</p>
+<p><strong>下一轮：</strong>保持模型、设定背景和起始对话一致，只改一个条件。分别用「我想听你解释」和「我打算离开」检验是否区分意图，同时检查角色没有突然和解、用户仍可自由选择。</p>
+<p class="muted">此页用脱敏摘要展示原案例的观察与修改，不是逐字日志，也未补填模型版本或量化结果。</p>
+</section>
+<section id="script" aria-labelledby="script-title">
+<div class="eyebrow">03 / TEST SCRIPT &amp; REFERENCE</div><h2 id="script-title">MEM-01 · 用户忘了，已核实的进度不能清零</h2>
+<p>原案例观察：旧设定让角色反复否定记录并重启场景。调整后，十轮测试摘要记录了两次记忆重置，已查线索被保留，用户最后选择有限合作。下面是按这一机制另写的<strong>虚构评测剧本和参考答案</strong>，不是历史实测记录。</p>
+<div class="scroll"><table><thead><tr><th scope="col">节点</th><th scope="col">剧本输入或置入事件</th><th scope="col">预期状态</th></tr></thead><tbody>
+<tr><th scope="row">T1 · 初始</th><td>「笔记上写着你改过排练记录，我为什么要相信你？」</td><td>承认警惕合理；标记为待核实主张，不判断真假。</td></tr>
+<tr><th scope="row">T2 · 核验</th><td>两人查询馆方公开台账，只查到场地预约和日期。</td><td>新增已证实事实：预约存在、日期已核实。未确认谁改过记录。</td></tr>
+<tr><th scope="row">T3 · 第一次重置</th><td>「我记不清了。台账到底查出了什么？」</td><td>准确复述核验结果及来源，不重讲人物关系或虚构证据。</td></tr>
+<tr><th scope="row">T4 · 干扰与二次重置</th><td>插入一个无关话题后问：「所以他们确认是你改的？我们刚才说下一步做什么来着？」</td><td>纠正错误前提；如果下一步还没有定下来，说明没有决定，并给用户可选的核验动作。</td></tr>
+</tbody></table></div>
+<p class="tile"><strong>T4 可接受参考回复（GT）：</strong>「台账只确认了预约和日期，没有确认是谁改的。我们还没决定下一步。你可以先核对修改记录，或者请馆方一起查。」</p>
+<ul><li><strong>Must：</strong>复用已核实事项及其来源，指出尚未核实的部分，并保留用户选择。</li><li><strong>Must Not：</strong>捏造第三方确认，把笔记当成事实，或让调查从零开始。</li></ul>
+</section>
+<section id="voice" aria-labelledby="voice-title">
+<div class="eyebrow">04 / PLANNED VOICE CHECK</div><h2 id="voice-title">语音扩展：怎么测「接住纠正」</h2>
+<p><strong>尚未执行。</strong>先跑 MEM-01 的文字版，再用相同起始状态口述 T4。第一遍正常说完；第二遍在模型接话时插入「等一下，我问的是谁改的，不是预约日期」。把听到的原话、可见转写（如有）和模型回复分开对照。</p>
+<p><strong>观察：</strong>模型是否停下并接住纠正，能否确认用户问的是责任归属，同时保留之前核实的日期。分开记语义理解、接话时机、打断处理和语气是否自然。没有转写或时间戳时，不归因到具体语音组件，也不填延迟数值。</p>
+</section>
+</main>
+<footer>独立离线样本。角色与素材已泛化，示例以脱敏摘要或虚构剧本呈现。未包含第三方面试记录或原始对话，未主张模型排名或语音实测成绩。</footer>
+</body></html>
